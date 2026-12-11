@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-225044-ED55-CliqueGluingStrongDominationPreprintBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every clique gluing described below satisfy the following inequality?\n\n$$\n\\gamma_{\\rm st}(G_{1}\\cup_{K_{r}}G_{2})\\geq\\gamma_{\\rm st}(G_{1})+\\gamma_{\\rm st}(G_{2})+2r^{2}-2r+1-\\Psi_{1}^{r}-\\Psi_{2}^{r}\n$$",
+          "title": "The clique gluing bound for strong domination in the first preprint",
+          "value": "The question asks how the degrees in the two chosen cliques bound the change in strong domination number when the graphs are glued."
+        },
+        "zh": {
+          "statement": "对下述任意团粘合，以下不等式是否成立？\n\n$$\n\\gamma_{\\rm st}(G_{1}\\cup_{K_{r}}G_{2})\\geq\\gamma_{\\rm st}(G_{1})+\\gamma_{\\rm st}(G_{2})+2r^{2}-2r+1-\\Psi_{1}^{r}-\\Psi_{2}^{r}\n$$",
+          "title": "初版预印本的团粘合强支配数下界",
+          "value": "该问题考察两个指定团中的顶点度数能对粘合前后强支配数的变化给出怎样的限制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Saeid Alikhani",
+          "Nima Ghanbari",
+          "Michael A. Henning"
+        ],
+        "locator": "First arXiv version, Section Two, Question One, Equation Six. Section One defines strong domination and clique gluing.",
+        "path": "README.md",
+        "prior_credit": "Alikhani, Ghanbari and Henning posed the question. The TrureTuring search seat supplied the counterexamples in the cited preregistration by gluing identical cliques with subdivided stars attached to a matched clique vertex.",
+        "revision": "22476da21ce779aa52466d00245fce8640fbe54d",
+        "sha256": "0203a8195e65d24b019cbb9b382b2cc2c176cf5e969941558cee1573818772ac"
+      },
+      "state": "preparing",
+      "target_digest": "053400cd7cc726cb245a89d96d79fe4cf8083342f0b44885aa0624905f275d86"
+    }
+  }
 }
