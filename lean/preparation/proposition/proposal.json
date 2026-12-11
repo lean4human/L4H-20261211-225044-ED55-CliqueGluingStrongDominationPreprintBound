@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $r\\geq 2$ be an integer and let $G_1$ and $G_2$ be finite connected simple graphs, each of order at least $r+1$.",
+      "id": "factor-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (r : ℕ), 2 ≤ r →\n    ∀ (V1 V2 : Type) [Fintype V1] [DecidableEq V1] [Fintype V2] [DecidableEq V2]\n      (G1 : SimpleGraph V1) (G2 : SimpleGraph V2) (A : Fin r ↪ V1) (B : Fin r ↪ V2),\n      G1.Connected → G2.Connected → r + 1 ≤ Fintype.card V1 → r + 1 ≤ Fintype.card V2 →\n      G1.IsClique (Set.range A) → G2.IsClique (Set.range B) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $j\\in\\{1,2\\}$, choose an $r$-clique $U_j$ in $G_j$. Choose a bijection between the two cliques. Form $G_1\\cup_{K_r}G_2$ from the disjoint union by identifying the matched vertices and retaining the edges of both graphs as simple edges.",
+      "id": "clique-gluing",
+      "lean_fragment": "noncomputable def CliqueGluingStrongDominationV1.embedRight\n    {r : ℕ} {V1 V2 : Type*} [DecidableEq V2] (A : Fin r ↪ V1) (B : Fin r ↪ V2)\n    (w : V2) : V1 ⊕ {w : V2 // w ∉ Set.range B} :=\n  if h : w ∈ Set.range B then .inl (A (B.invOfMemRange ⟨w, h⟩)) else .inr ⟨w, h⟩\n\nnoncomputable def CliqueGluingStrongDominationV1.glue\n    {r : ℕ} {V1 V2 : Type*} [DecidableEq V2] (G1 : SimpleGraph V1) (G2 : SimpleGraph V2)\n    (A : Fin r ↪ V1) (B : Fin r ↪ V2) : SimpleGraph (V1 ⊕ {w : V2 // w ∉ Set.range B}) :=\n  SimpleGraph.fromRel fun p q =>\n    (∃ a b, p = .inl a ∧ q = .inl b ∧ G1.Adj a b) ∨\n      (∃ a b, p = CliqueGluingStrongDominationV1.embedRight A B a ∧\n        q = CliqueGluingStrongDominationV1.embedRight A B b ∧ G2.Adj a b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $j\\in\\{1,2\\}$, let\n$$\n\\Psi_j^r=\\sum_{u\\in U_j}\\deg_{G_j}(u).\n$$\nThe degrees in this sum are measured in the factor graph $G_j$.",
+      "id": "factor-degree-sums",
+      "lean_fragment": "def CliqueGluingStrongDominationV1.cliqueDegreeSum\n    {r : ℕ} {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (U : Fin r ↪ V) : ℕ :=\n  ∑ i, G.degree (U i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex set $D$ in a graph $H$ is strongly dominating if each $x\\in V(H)\\setminus D$ has a neighbor $y\\in D$ with $\\deg_H(x)\\leq\\deg_H(y)$.",
+      "id": "strong-domination-set",
+      "lean_fragment": "def CliqueGluingStrongDominationV1.IsStrongDominatingSet\n    {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (D : Finset V) : Prop :=\n  ∀ x, x ∉ D → ∃ y ∈ D, G.Adj x y ∧ G.degree x ≤ G.degree y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\gamma_{\\rm st}(H)$ for the minimum cardinality of such a set.",
+      "id": "strong-domination-number",
+      "lean_fragment": "noncomputable def CliqueGluingStrongDominationV1.strongDominationNumber\n    {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] : ℕ :=\n  sInf {k | ∃ D : Finset V,\n    CliqueGluingStrongDominationV1.IsStrongDominatingSet G D ∧ D.card = k}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every clique gluing described below satisfy the following inequality?\n\n$$\n\\gamma_{\\rm st}(G_{1}\\cup_{K_{r}}G_{2})\\geq\\gamma_{\\rm st}(G_{1})+\\gamma_{\\rm st}(G_{2})+2r^{2}-2r+1-\\Psi_{1}^{r}-\\Psi_{2}^{r}\n$$",
+      "id": "preprint-inequality",
+      "lean_fragment": "      (CliqueGluingStrongDominationV1.strongDominationNumber G1 : ℤ) +\n          (CliqueGluingStrongDominationV1.strongDominationNumber G2 : ℤ) +\n          2 * (r : ℤ)^2 - 2 * (r : ℤ) + 1 -\n          (CliqueGluingStrongDominationV1.cliqueDegreeSum G1 A : ℤ) -\n          (CliqueGluingStrongDominationV1.cliqueDegreeSum G2 B : ℤ) ≤\n        (CliqueGluingStrongDominationV1.strongDominationNumber\n          (CliqueGluingStrongDominationV1.glue G1 G2 A B) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-22476da21ce779aa52466d00245fce8640fbe54d",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the first preprint question for every allowed clique size and every identification of the two cliques. The proposed lower bound adds the two factor numbers, adds twice the square of the clique size, subtracts twice the clique size, adds one and subtracts the two clique degree sums.",
+      "credit": "Saeid Alikhani, Nima Ghanbari and Michael A. Henning posed Question One in the first arXiv version in June 2023. The Trureturing search seat supplied the counterexample family recorded in its preregistration and subsequent finite checks include a counterexample using two seven vertex factors.",
+      "motivation": "When two graphs share a clique after gluing, degrees at the identified vertices can change. The authors asked for a lower bound on strong domination in terms of the two factor numbers and the clique degree sums.",
+      "statement": "Does every clique gluing described below satisfy the following inequality?\n\n$$\n\\gamma_{\\rm st}(G_{1}\\cup_{K_{r}}G_{2})\\geq\\gamma_{\\rm st}(G_{1})+\\gamma_{\\rm st}(G_{2})+2r^{2}-2r+1-\\Psi_{1}^{r}-\\Psi_{2}^{r}\n$$",
+      "title": "The clique gluing bound for strong domination in the first preprint"
+    },
+    "zh": {
+      "contribution": "此命题形式化初版预印本的提问，涵盖所有允许的团阶和顶点配对。下界由两因子强支配数相加，再加团阶平方的两倍，减去团阶的两倍，加一，最后减去两个因子中的团顶点度数和。",
+      "credit": "赛义德·阿利哈尼、尼马·加恩巴里和迈克尔·A·亨宁在二〇二三年六月的初版预印本中提出问题一。Trureturing 预注册记载了其检索席给出的反例族，随后记录的有限核查包含两个七阶因子构成的反例。",
+      "motivation": "沿团粘合会改变被识别顶点的度，从而改变可用的强支配关系。作者询问两因子的强支配数和指定团的度数和能给出怎样的粘合图强支配数下界。",
+      "statement": "对下述任意团粘合，以下不等式是否成立？\n\n$$\n\\gamma_{\\rm st}(G_{1}\\cup_{K_{r}}G_{2})\\geq\\gamma_{\\rm st}(G_{1})+\\gamma_{\\rm st}(G_{2})+2r^{2}-2r+1-\\Psi_{1}^{r}-\\Psi_{2}^{r}\n$$",
+      "title": "初版预印本的团粘合强支配数下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-225044-ED55-CliqueGluingStrongDominationPreprintBound",
+  "review_scope": {
+    "boundary_cases": "Clique order two and factors of order exactly one larger than the clique are allowed. Strong domination admits equality in the degree comparison, and the integer lower bound can be negative.",
+    "correspondence": {
+      "conclusion": "The target compares the integer expression from Equation Six to the strong domination number of the gluing, with the glued graph on the greater side.",
+      "correspondence": "The two factor indices and summation variables in the degree sum are read using the two named cliques, the two terms in Equation Six and the subsequent worked example.",
+      "definitions": "Section One gives the adjacent witness and degree comparison for strong domination, its minimum cardinality and the gluing of two graphs by identifying the selected cliques.",
+      "hypotheses": "The allowable integer clique sizes start at two. Both factors are finite connected simple graphs of order at least one larger than the clique, with a chosen clique in each and a bijection between them.",
+      "reviewer": "site-review-HWBS2Wg-ed5KIFwM7uGffrqCAwoNTv4vvi14zATUWs0",
+      "scope": "The target states the full first preprint question as a universal proposition. Later evidence gives a counterexample, while the journal version poses a distinct bound two units lower.",
+      "source_statement": "The question and its Equation Six in Section Two of the first arXiv version explicitly ask whether this lower bound holds for all specified clique gluings."
+    },
+    "dependencies": "The target imports Mathlib and defines the strong domination predicate, its minimum, clique identification and the factor degree sums in the frozen file.",
+    "domains": "Finite simple graphs supply vertex types, edges and natural degrees. The order is a natural number and all arithmetic of the proposed lower bound is in the integers.",
+    "nonvacuity": "For each allowed clique order, complete factors with one additional vertex have eligible cliques. The full vertex set also gives an attainable cardinality for the domination minimum in each graph.",
+    "preparer": "site-publication-22476da21ce779aa52466d00245fce8640fbe54d",
+    "reviewer": "site-review-HWBS2Wg-ed5KIFwM7uGffrqCAwoNTv4vvi14zATUWs0",
+    "source_sha256": "0203a8195e65d24b019cbb9b382b2cc2c176cf5e969941558cee1573818772ac",
+    "target_digest": "053400cd7cc726cb245a89d96d79fe4cf8083342f0b44885aa0624905f275d86"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Saeid Alikhani",
+      "Nima Ghanbari",
+      "Michael A. Henning"
+    ],
+    "locator": "First arXiv version, Section Two, Question One, Equation Six. Section One defines strong domination and clique gluing.",
+    "path": "README.md",
+    "prior_credit": "Alikhani, Ghanbari and Henning posed the question. The TrureTuring search seat supplied the counterexamples in the cited preregistration by gluing identical cliques with subdivided stars attached to a matched clique vertex.",
+    "revision": "22476da21ce779aa52466d00245fce8640fbe54d",
+    "sha256": "0203a8195e65d24b019cbb9b382b2cc2c176cf5e969941558cee1573818772ac"
+  },
+  "source_digest": "0203a8195e65d24b019cbb9b382b2cc2c176cf5e969941558cee1573818772ac",
+  "sources": {
+    "README.md": {
+      "sha256": "0203a8195e65d24b019cbb9b382b2cc2c176cf5e969941558cee1573818772ac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\ndef CliqueGluingStrongDominationV1.IsStrongDominatingSet\n    {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (D : Finset V) : Prop :=\n  ∀ x, x ∉ D → ∃ y ∈ D, G.Adj x y ∧ G.degree x ≤ G.degree y\n\nnoncomputable def CliqueGluingStrongDominationV1.strongDominationNumber\n    {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] : ℕ :=\n  sInf {k | ∃ D : Finset V,\n    CliqueGluingStrongDominationV1.IsStrongDominatingSet G D ∧ D.card = k}\n\nnoncomputable def CliqueGluingStrongDominationV1.embedRight\n    {r : ℕ} {V1 V2 : Type*} [DecidableEq V2] (A : Fin r ↪ V1) (B : Fin r ↪ V2)\n    (w : V2) : V1 ⊕ {w : V2 // w ∉ Set.range B} :=\n  if h : w ∈ Set.range B then .inl (A (B.invOfMemRange ⟨w, h⟩)) else .inr ⟨w, h⟩\n\nnoncomputable def CliqueGluingStrongDominationV1.glue\n    {r : ℕ} {V1 V2 : Type*} [DecidableEq V2] (G1 : SimpleGraph V1) (G2 : SimpleGraph V2)\n    (A : Fin r ↪ V1) (B : Fin r ↪ V2) : SimpleGraph (V1 ⊕ {w : V2 // w ∉ Set.range B}) :=\n  SimpleGraph.fromRel fun p q =>\n    (∃ a b, p = .inl a ∧ q = .inl b ∧ G1.Adj a b) ∨\n      (∃ a b, p = CliqueGluingStrongDominationV1.embedRight A B a ∧\n        q = CliqueGluingStrongDominationV1.embedRight A B b ∧ G2.Adj a b)\n\ndef CliqueGluingStrongDominationV1.cliqueDegreeSum\n    {r : ℕ} {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]\n    (U : Fin r ↪ V) : ℕ :=\n  ∑ i, G.degree (U i)\n\nopen Classical in\n/-- Question One, Equation Six of arXiv:2306.01608v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (r : ℕ), 2 ≤ r →\n    ∀ (V1 V2 : Type) [Fintype V1] [DecidableEq V1] [Fintype V2] [DecidableEq V2]\n      (G1 : SimpleGraph V1) (G2 : SimpleGraph V2) (A : Fin r ↪ V1) (B : Fin r ↪ V2),\n      G1.Connected → G2.Connected → r + 1 ≤ Fintype.card V1 → r + 1 ≤ Fintype.card V2 →\n      G1.IsClique (Set.range A) → G2.IsClique (Set.range B) →\n      (CliqueGluingStrongDominationV1.strongDominationNumber G1 : ℤ) +\n          (CliqueGluingStrongDominationV1.strongDominationNumber G2 : ℤ) +\n          2 * (r : ℤ)^2 - 2 * (r : ℤ) + 1 -\n          (CliqueGluingStrongDominationV1.cliqueDegreeSum G1 A : ℤ) -\n          (CliqueGluingStrongDominationV1.cliqueDegreeSum G2 B : ℤ) ≤\n        (CliqueGluingStrongDominationV1.strongDominationNumber\n          (CliqueGluingStrongDominationV1.glue G1 G2 A B) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "053400cd7cc726cb245a89d96d79fe4cf8083342f0b44885aa0624905f275d86"
+  },
+  "target_id": "proposition"
+}
