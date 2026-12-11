@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order exactly one larger than the clique is allowed. The first permitted clique order is two.",
+      "clause": "factor-domain",
+      "conclusion": "The implication concludes the proposed lower bound for each pair satisfying these premises and its chosen gluing.",
+      "definitions": "A SimpleGraph is undirected and loopless. Fintype.card counts all vertices of the chosen factor.",
+      "dependencies": "The finite vertex types, equality instances, cardinalities and connectivity are supplied by the Mathlib graph representation.",
+      "hypotheses": "Connectedness and the order lower bound are separate premises for each factor. Both chosen embeddings must have clique ranges.",
+      "nonvacuity": "Two complete graphs each of order one larger than the clique supply eligible finite connected factors for any permitted order.",
+      "quantifiers": "The target ranges over every natural clique order at least two and every pair of finite vertex types with simple graphs.",
+      "scope_and_credit": "The order and connectivity hypotheses are explicit in the first arXiv version of Question One by Alikhani, Ghanbari and Henning.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Different bijections may give different graphs. For a two vertex clique the same construction identifies the chosen edges endpoint by endpoint.",
+      "clause": "clique-gluing",
+      "conclusion": "The glued graph has the union of the two transported adjacency relations. A shared clique edge is an edge of the resulting simple graph.",
+      "definitions": "The right embedding sends each labelled right clique vertex to the left vertex with the same label and keeps all right outside vertices distinct.",
+      "dependencies": "The finite index type, range inverse of an embedding, subtype, sum type and SimpleGraph.fromRel implement the identification.",
+      "hypotheses": "The target checks both embedding ranges are cliques. Each range has the required size by injectivity of its embedding.",
+      "nonvacuity": "Enumerate either selected clique and transport the enumeration along the chosen bijection to obtain the shared labels.",
+      "quantifiers": "Two embeddings indexed by the same finite label set range over the chosen cliques and all bijections between them.",
+      "scope_and_credit": "Section One defines clique gluing and notes that different gluings are possible. Question One fixes the chosen cliques for the bound under review.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each internal edge contributes at both endpoints to its factor sum. External incidences contribute according to the original factor graph.",
+      "clause": "factor-degree-sums",
+      "conclusion": "The two resulting degree sums are passed separately to the lower bound, with both subtracted in integer arithmetic.",
+      "definitions": "The finite index sum adds the degree in the original factor of each vertex given by the clique embedding.",
+      "dependencies": "Mathlib implements degree on finite simple graphs and supplies the finite index sum over the embedding domain.",
+      "hypotheses": "The embeddings enumerate the chosen cliques, so every finite index contributes exactly one selected vertex degree.",
+      "nonvacuity": "Each admissible clique has a finite nonempty vertex set, and all degrees entering the two sums are defined.",
+      "quantifiers": "For each of the two factors, the sum runs over every vertex of the chosen clique exactly once.",
+      "scope_and_credit": "The first preprint has a mismatched bound variable and factor range in its degree sum. Its two selected cliques, two terms in Equation Six and subsequent two factor example fix the intended meanings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Vertices already in the candidate set have no witness obligation and degree ties satisfy the required comparison.",
+      "clause": "strong-domination-set",
+      "conclusion": "The predicate recognizes precisely the admissible sets whose cardinalities are used to define strong domination number.",
+      "definitions": "The defining predicate requires adjacency and compares the degrees of the outside vertex and its witness in the same graph.",
+      "dependencies": "The definition uses finite vertex sets and the adjacency and degree operations on Mathlib simple graphs.",
+      "hypotheses": "The witness belongs to the vertex set under test. The degree of the witness must be at least that of the outside vertex.",
+      "nonvacuity": "The full vertex set satisfies the predicate vacuously and supplies an admissible set for each finite graph.",
+      "quantifiers": "For every outside vertex there exists a vertex of the chosen finite set that serves as its adjacent dominating witness.",
+      "scope_and_credit": "Section One and the abstract state the strong domination condition. The first preprint abstract consistently uses the letter D for the set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set supplies a cardinality even in a graph with isolated vertices. The local strong domination definition also applies to the empty graph.",
+      "clause": "strong-domination-number",
+      "conclusion": "The infimum of these attainable natural cardinalities is their minimum and yields the number of the graph under consideration.",
+      "definitions": "Membership in the infimum set means that an admissible vertex set has the stated cardinality.",
+      "dependencies": "The minimum is expressed with the Mathlib natural infimum and the preceding strong domination predicate.",
+      "hypotheses": "Finite vertex types make every vertex subset representable as a finite set and ensure a finite full vertex set is available.",
+      "nonvacuity": "There is always at least one attainable cardinality because the full vertex set has no outside vertices.",
+      "quantifiers": "The natural infimum ranges over cardinalities for which some finite strong dominating set exists.",
+      "scope_and_credit": "The abstract and Section One identify the minimum cardinality as the strong domination number. The same definition is used for both factors and the gluing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The allowed edge gluing case instantiates the same inequality at order two. The integer comparison admits negative lower bounds with ordinary subtraction.",
+      "clause": "preprint-inequality",
+      "conclusion": "The sum of the two factor numbers plus twice the square of the clique order, minus twice that order, plus one, minus the two clique degree sums, is at most the glued graph number.",
+      "definitions": "The three strong domination numbers use the same minimum definition and the subtracted terms use the respective factor degree sums.",
+      "dependencies": "The comparison depends on the two local graph definitions and integer casts of natural degrees and cardinalities in the frozen Mathlib target.",
+      "hypotheses": "Both graph connectivity and order premises and the two clique premises apply before the integer inequality is imposed.",
+      "nonvacuity": "Connected complete factors of the minimum order give instances of the quantified hypotheses. The cited counterexample supplies an admissible instance violating the bound.",
+      "quantifiers": "The positive proposition asserts the lower bound for every admissible order, pair of factors and clique identification.",
+      "scope_and_credit": "Alikhani, Ghanbari and Henning asked the full preprint Question One. Trureturing later supplied a written counterexample to the universal inequality in the cited preregistration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b086f1c9d789792abdd6d3822878de6fc8ee26abc340ee5d9123e90ac149c15e",
+  "repository": "lean4human/L4H-20261211-225044-ED55-CliqueGluingStrongDominationPreprintBound",
+  "reviewer_operation": "site-review-HWBS2Wg-ed5KIFwM7uGffrqCAwoNTv4vvi14zATUWs0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question One is the independent question in the first preprint. Its complete statement includes the clique order, both connected finite factors and their minimum order, arbitrary chosen cliques and their identification, and the universal lower bound with both factor degree sums. The introductory definitions and the following worked example fix the intended degree comparison and summation indices. The example is conditional sharpness evidence. The frozen proposition states the question in its affirmative direction, so a proof of its negation settles the same question.",
+  "source_digest": "0203a8195e65d24b019cbb9b382b2cc2c176cf5e969941558cee1573818772ac",
+  "target_id": "proposition"
+}
