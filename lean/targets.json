@@ -24,6 +24,30 @@
           "value": "该问题考察两个指定团中的顶点度数能对粘合前后强支配数的变化给出怎样的限制。"
         }
       },
+      "review": {
+        "boundary_cases": "Clique order two and factors of order exactly one larger than the clique are allowed. Strong domination admits equality in the degree comparison, and the integer lower bound can be negative.",
+        "correspondence": {
+          "conclusion": "The target compares the integer expression from Equation Six to the strong domination number of the gluing, with the glued graph on the greater side.",
+          "correspondence": "The two factor indices and summation variables in the degree sum are read using the two named cliques, the two terms in Equation Six and the subsequent worked example.",
+          "definitions": "Section One gives the adjacent witness and degree comparison for strong domination, its minimum cardinality and the gluing of two graphs by identifying the selected cliques.",
+          "hypotheses": "The allowable integer clique sizes start at two. Both factors are finite connected simple graphs of order at least one larger than the clique, with a chosen clique in each and a bijection between them.",
+          "reviewer": "site-review-HWBS2Wg-ed5KIFwM7uGffrqCAwoNTv4vvi14zATUWs0",
+          "scope": "The target states the full first preprint question as a universal proposition. Later evidence gives a counterexample, while the journal version poses a distinct bound two units lower.",
+          "source_statement": "The question and its Equation Six in Section Two of the first arXiv version explicitly ask whether this lower bound holds for all specified clique gluings."
+        },
+        "dependencies": "The target imports Mathlib and defines the strong domination predicate, its minimum, clique identification and the factor degree sums in the frozen file.",
+        "domains": "Finite simple graphs supply vertex types, edges and natural degrees. The order is a natural number and all arithmetic of the proposed lower bound is in the integers.",
+        "evidence": {
+          "audit_sha256": "645def292754df3b3efbda484e1282de76cf8e7435306ebba9ff7daa5a6f8b20",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b086f1c9d789792abdd6d3822878de6fc8ee26abc340ee5d9123e90ac149c15e"
+        },
+        "nonvacuity": "For each allowed clique order, complete factors with one additional vertex have eligible cliques. The full vertex set also gives an attainable cardinality for the domination minimum in each graph.",
+        "preparer": "site-publication-22476da21ce779aa52466d00245fce8640fbe54d",
+        "reviewer": "site-review-HWBS2Wg-ed5KIFwM7uGffrqCAwoNTv4vvi14zATUWs0",
+        "source_sha256": "0203a8195e65d24b019cbb9b382b2cc2c176cf5e969941558cee1573818772ac",
+        "target_digest": "053400cd7cc726cb245a89d96d79fe4cf8083342f0b44885aa0624905f275d86"
+      },
       "source": {
         "authors": [
           "Saeid Alikhani",
@@ -36,7 +60,7 @@
         "revision": "22476da21ce779aa52466d00245fce8640fbe54d",
         "sha256": "0203a8195e65d24b019cbb9b382b2cc2c176cf5e969941558cee1573818772ac"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "053400cd7cc726cb245a89d96d79fe4cf8083342f0b44885aa0624905f275d86"
     }
   }
